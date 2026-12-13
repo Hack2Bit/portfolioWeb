@@ -1275,6 +1275,261 @@
   }
 }
 
+
+
+/* ===== HACK2BIT FOOTER ===== */
+
+.h2-footer {
+  --footer-green: #00ff66;
+  --footer-bg: #05050a;
+
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 60%, rgba(0,255,102,.09), transparent 55%),
+    linear-gradient(180deg, #05050a, #020807);
+  color: #f4f7f5;
+  font-family: 'Fira Code', monospace;
+  padding: 28px 4% 22px;
+  border-top: 1px solid rgba(0,255,102,.3);
+}
+
+.h2-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .16;
+  background-image:
+    linear-gradient(rgba(0,255,102,.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,102,.15) 1px, transparent 1px);
+  background-size: 35px 35px;
+  mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+.h2-footer__stage {
+  max-width: 1450px;
+  min-height: 390px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1fr;
+  align-items: end;
+  gap: 15px;
+  position: relative;
+  border-bottom: 2px solid var(--footer-green);
+  box-shadow: 0 8px 22px -15px var(--footer-green);
+}
+
+.h2-footer__object {
+  height: 350px;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  min-width: 0;
+}
+
+.h2-footer__object img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 0 13px rgba(0,255,102,.2));
+}
+
+.h2-footer__ai img {
+  max-width: 390px;
+}
+
+.h2-footer__bd img {
+  max-width: 420px;
+}
+
+.h2-footer__center {
+  text-align: center;
+  align-self: center;
+  padding: 20px 0 30px;
+  min-width: 0;
+}
+
+.h2-footer__happy {
+  font-size: clamp(20px, 2.5vw, 32px);
+  font-weight: 700;
+  font-style: italic;
+  margin: 0;
+}
+
+.h2-footer__center h2 {
+  color: var(--footer-green);
+  font-size: clamp(38px, 5vw, 70px);
+  font-weight: 900;
+  font-style: italic;
+  margin: 0;
+  line-height: 1.15;
+  text-shadow: 0 0 20px rgba(0,255,102,.35);
+}
+
+.h2-footer__year {
+  font-size: clamp(40px, 5vw, 65px);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 5px;
+  color: #dce5e8;
+  text-shadow: 0 3px 0 #657078, 0 0 15px rgba(255,255,255,.15);
+}
+
+.h2-footer__connect {
+  color: var(--footer-green);
+  font-weight: 700;
+  margin: 25px 0 17px;
+  letter-spacing: 1px;
+}
+
+.h2-footer__social {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.h2-footer__link {
+  width: 116px;
+  min-height: 90px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  color: #f4f7f5;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  background: rgba(0,0,0,.55);
+  border: 2px solid var(--footer-green);
+  clip-path: polygon(20% 0,80% 0,100% 25%,100% 75%,80% 100%,20% 100%,0 75%,0 25%);
+  transition: .25s ease;
+}
+
+.h2-footer__link svg {
+  width: 30px;
+  height: 30px;
+}
+
+.h2-footer__link:hover {
+  color: #001b0b;
+  background: var(--footer-green);
+  transform: translateY(-5px);
+  box-shadow: 0 0 22px rgba(0,255,102,.5);
+}
+
+.h2-footer__copyright {
+  max-width: 1450px;
+  margin: 22px auto 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  text-align: center;
+  color: #aab5b0;
+  font-size: 14px;
+}
+
+.h2-footer__copyright p {
+  margin: 0;
+}
+
+.h2-footer__copyright span {
+  color: var(--footer-green);
+  font-size: 30px;
+  font-weight: bold;
+}
+
+/* ===== TABLET ===== */
+
+@media (max-width: 900px) {
+  .h2-footer__stage {
+    grid-template-columns: 1fr 1.2fr 1fr;
+    min-height: 300px;
+  }
+
+  .h2-footer__object {
+    height: 270px;
+  }
+
+  .h2-footer__link {
+    width: 95px;
+    min-height: 80px;
+  }
+}
+
+/* ===== MOBILE ===== */
+
+@media (max-width: 600px) {
+  .h2-footer {
+    padding: 22px 12px 18px;
+  }
+
+  .h2-footer__stage {
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    min-height: auto;
+    padding-bottom: 12px;
+  }
+
+  .h2-footer__center {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    padding: 15px 0 20px;
+  }
+
+  .h2-footer__ai {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .h2-footer__bd {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .h2-footer__object {
+    height: 190px;
+  }
+
+  .h2-footer__center h2 {
+    font-size: clamp(36px, 10vw, 52px);
+  }
+
+  .h2-footer__year {
+    font-size: 42px;
+  }
+
+  .h2-footer__link {
+    width: 88px;
+    min-height: 75px;
+    font-size: 11px;
+  }
+
+  .h2-footer__link svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .h2-footer__copyright {
+    gap: 8px;
+    font-size: 10px;
+  }
+
+  .h2-footer__copyright span {
+    font-size: 20px;
+  }
+}
+
+
   </style>
 </head>
 
@@ -1336,7 +1591,7 @@
           <li><a href="#bounty">Research</a></li>
           <li><a href="#contact">Contact</a></li>
           <li><a href="#Blog post">Blog post</a></li>
-        </ul>
+      </ul>
       </nav>
     </div>
   </header>
@@ -1385,7 +1640,11 @@
             <a href="#contact" class="btn">
               ./init_contact.sh
             </a>
+            <a href="ctf.html" class="btn">
+              ./CTF Arena
+            </a>
           </div>
+
         </div>
 
         <aside class="hero-aside reveal" aria-label="Portfolio overview">
@@ -1635,12 +1894,12 @@
               <span>TryHackMe</span><span>↗</span>
             </a>
 
-            <a class="social-link" href="https://tryhackme.com/p/Hack2Bit" target="_blank" rel="noopener noreferrer">
+            <a class="social-link" href="https://app.hackviser.com/profile" target="_blank" rel="noopener noreferrer">
               <span>Hackviser</span><span>↗</span>
             </a>
 
-            <a class="social-link" href="https://tryhackme.com/p/Hack2Bit" target="_blank" rel="noopener noreferrer">
-              <span>TryHackMe</span><span>↗</span>
+            <a class="social-link" href="https://noob2hacker.com/user" target="_blank" rel="noopener noreferrer">
+              <span>noob2hacker</span><span>↗</span>
             </a>
           </div>
         </div>
@@ -1651,12 +1910,25 @@
       <div class="container">
         <div class="section-heading reveal">
           <h2>// Daily Blog &amp; other content</h2>
-          <span class="section-index">05 / Blog post</span>
+          <span class="section-index">06 / Blog post</span>
         </div>
 
         <div class="projects-grid">
           <article class="card reveal">
             <div class="card-number">[ 01 ]</div>
+            <h3><a href="Blog.html" class="">
+              ./Daily Blog Update
+            </a></h3>
+            <p>
+              By following these guidelines, cybersecurity write-ups provide a comprehensive and actionable report that helps
+              organizations improve their cybersecurity posture and stay compliant with regulatory requirements.
+            </p>
+
+            <!-- Add a verified public profile link here. -->
+          </article>
+
+          <article class="card reveal">
+            <div class="card-number">[ 02 ]</div>
             <h3>What is Ethical Hacking?</h3>
             <p>
               Ethical hacking is the authorized use of hacking techniques to identify and fix security vulnerabilities
@@ -1668,7 +1940,7 @@
           </article>
 
           <article class="card reveal">
-            <div class="card-number">[ 02 ]</div>
+            <div class="card-number">[ 03 ]</div>
             <h3>kali linux &amp; OS</h3>
             <p>
               Practice-based security learning, web exploitation labs,
@@ -1678,7 +1950,7 @@
           </article>
 
           <article class="card reveal">
-            <div class="card-number">[ 3 ]</div>
+            <div class="card-number">[ 04 ]</div>
             <h3>Nmap tools</h3>
             <p>
               Technical notes and educational research that can be
@@ -1688,11 +1960,21 @@
           </article>
 
           <article class="card reveal">
-            <div class="card-number">[ 4 ]</div>
+            <div class="card-number">[ 05 ]</div>
             <h3>Labs Practice</h3>
             <p>
               Technical notes and educational research that can be
               shared publicly without exposing sensitive information.
+            </p>
+            <!-- Add a public GitHub repository or write-up URL here. -->
+          </article>
+
+          <article class="card reveal">
+            <div class="card-number">[ 06 ]</div>
+            <h3>Networking</h3>
+            <p>
+              Networking with cybersecurity experts can provide valuable insights and updates on the latest trends and best
+              practices, enhancing your knowledge and strengthening your defense against cyber threats.
             </p>
             <!-- Add a public GitHub repository or write-up URL here. -->
           </article>
@@ -1748,6 +2030,72 @@
     </div>
 
   </footer>
+
+
+<footer class="h2-footer">
+  <div class="h2-footer__stage">
+
+    <!-- Left: 3D AI Robot -->
+    <div class="h2-footer__object h2-footer__ai">
+      <img
+        src="assets/images/footer-ai-3d.png"
+        alt="3D AI Robot"
+      />
+    </div>
+
+    <!-- Center: New Year and Social Links -->
+    <div class="h2-footer__center">
+      <p class="h2-footer__happy">Happy</p>
+      <h2>New Year</h2>
+      <div class="h2-footer__year">2027</div>
+
+      <p class="h2-footer__connect">
+        // Connect With Me //
+      </p>
+
+      <div class="h2-footer__social">
+
+        <a href="https://github.com/hack2bit" aria-label="GitHub" class="h2-footer__link">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.54.23 2.68.12 2.96.71.78 1.14 1.78 1.14 3 0 4.29-2.61 5.23-5.1 5.5.4.35.75 1.03.75 2.08v3.07c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <a href="https://www.linkedin.com/in/iqbal7823/" aria-label="LinkedIn" class="h2-footer__link">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M20.45 2H3.55C2.69 2 2 2.68 2 3.53v16.94c0 .85.69 1.53 1.55 1.53h16.9c.86 0 1.55-.68 1.55-1.53V3.53c0-.85-.69-1.53-1.55-1.53ZM7.93 18.5H4.96V9h2.97v9.5ZM6.45 7.7a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44Zm12.1 10.8h-2.96v-4.62c0-1.1-.02-2.52-1.54-2.52-1.55 0-1.79 1.2-1.79 2.44v4.7H9.3V9h2.84v1.3h.04c.4-.75 1.36-1.54 2.8-1.54 3 0 3.57 1.98 3.57 4.56v5.18Z"/>
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+
+        <a href="https://bugcrowd.com/h/hack2bit" aria-label="Bugcrowd" class="h2-footer__link">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M5 2h10l7 7v13H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Zm5 5v10h3.1c2.5 0 4-1.4 4-3.5 0-1.4-.8-2.4-2.1-2.8.9-.4 1.4-1.2 1.4-2.2 0-1.9-1.4-3-3.7-3H10Zm3 2.3h.5c.8 0 1.2.3 1.2.9s-.4.9-1.2.9H13V9.3Zm0 4.1h.8c.9 0 1.4.3 1.4 1s-.5 1-1.4 1H13v-2Z"/>
+          </svg>
+          <span>Bugcrowd</span>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- Right: Bangladesh 3D Monument -->
+    <div class="h2-footer__object h2-footer__bd">
+      <img
+        src="assets/images/footer-bangladesh-3d.png"
+        alt="Bangladesh National Memorial 3D"
+      />
+    </div>
+
+  </div>
+
+  <div class="h2-footer__copyright">
+    <span>‹‹</span>
+    <p>© 2027 MD Masud Iqbal | All Rights Reserved</p>
+    <span>››</span>
+  </div>
+</footer>
+
 
   <script>
     (() => {
@@ -2112,6 +2460,627 @@
 })();
 
   </script>
+
+
+<!-- ===== ROAMING CYBER AI BOT WIDGET (GEMINI + LOCAL LLM + BUILT-IN) ===== -->
+<style>
+  .ai-roam-bot {
+    position: fixed;
+    left: calc(100vw - 110px);
+    top: calc(100vh - 125px);
+    width: 74px;
+    height: 84px;
+    z-index: 950;
+    cursor: pointer;
+    user-select: none;
+    transition: left 3.6s cubic-bezier(0.25, 0.8, 0.25, 1),
+                top 3.6s cubic-bezier(0.25, 0.8, 0.25, 1),
+                transform 0.25s ease;
+    filter: drop-shadow(0 0 14px rgba(0, 255, 102, 0.28));
+  }
+
+  .ai-roam-bot:hover {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 22px rgba(0, 255, 102, 0.55));
+  }
+
+  .ai-bot-float {
+    animation: botHoverFloat 2.8s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  @keyframes botHoverFloat {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-7px) rotate(2deg); }
+  }
+
+  .ai-bot-eye {
+    animation: botEyeBlink 4.2s infinite;
+    transform-origin: center;
+  }
+
+  @keyframes botEyeBlink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    95% { transform: scaleY(0.15); }
+  }
+
+  .ai-bot-antenna-tip {
+    animation: antennaPulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes antennaPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  .ai-bot-speech {
+    position: absolute;
+    bottom: 88px;
+    right: 0;
+    white-space: nowrap;
+    padding: 5px 10px;
+    background: rgba(10, 13, 20, 0.94);
+    border: 1px solid rgba(0, 255, 102, 0.45);
+    border-radius: 4px;
+    color: #00ff66;
+    font-family: "Fira Code", monospace;
+    font-size: 11px;
+    box-shadow: 0 0 16px rgba(0, 255, 102, 0.16);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .ai-bot-speech.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Terminal Chat Window */
+  .ai-chat-modal {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: min(390px, calc(100vw - 32px));
+    background: rgba(10, 13, 20, 0.97);
+    border: 1px solid rgba(0, 255, 102, 0.45);
+    border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), 0 0 30px rgba(0, 255, 102, 0.15);
+    z-index: 1100;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: "Fira Code", monospace;
+  }
+
+  .ai-chat-modal.open {
+    display: flex;
+    animation: chatPop 0.22s ease-out;
+  }
+
+  @keyframes chatPop {
+    from { opacity: 0; transform: translateY(12px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .ai-chat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 14px;
+    background: #050a07;
+    border-bottom: 1px solid rgba(0, 255, 102, 0.22);
+    color: #00ff66;
+    font-size: 12px;
+    font-weight: 600;
+    gap: 8px;
+  }
+
+  .ai-head-actions {
+    display: flex;
+    gap: 6px;
+  }
+
+  .ai-icon-btn {
+    background: transparent;
+    border: 1px solid rgba(0, 255, 102, 0.3);
+    color: #00ff66;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+  }
+
+  .ai-icon-btn:hover,
+  .ai-icon-btn.active {
+    background: #00ff66;
+    color: #05050a;
+  }
+
+  .ai-settings-panel {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 14px;
+    background: #060b08;
+    border-bottom: 1px solid rgba(0, 255, 102, 0.22);
+    font-size: 11px;
+  }
+
+  .ai-settings-panel.open {
+    display: flex;
+  }
+
+  .ai-settings-panel label {
+    color: #9ba6a3;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .ai-field {
+    background: #0a0d14;
+    border: 1px solid rgba(0, 255, 102, 0.28);
+    border-radius: 4px;
+    color: #f4f7f5;
+    padding: 6px 8px;
+    font-family: inherit;
+    font-size: 11px;
+    outline: none;
+  }
+
+  .ai-field:focus {
+    border-color: #00ff66;
+  }
+
+  .ai-chat-body {
+    padding: 14px;
+    height: 255px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  .ai-msg {
+    padding: 8px 11px;
+    border-radius: 5px;
+    max-width: 90%;
+    word-wrap: break-word;
+    white-space: pre-line;
+  }
+
+  .ai-msg.bot {
+    align-self: flex-start;
+    background: rgba(0, 255, 102, 0.07);
+    border: 1px solid rgba(0, 255, 102, 0.22);
+    color: #f4f7f5;
+  }
+
+  .ai-msg.bot span {
+    color: #00ff66;
+    font-weight: 600;
+  }
+
+  .ai-msg.user {
+    align-self: flex-end;
+    background: rgba(0, 255, 102, 0.18);
+    border: 1px solid rgba(0, 255, 102, 0.45);
+    color: #00ff66;
+  }
+
+  .ai-quick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0 14px 10px;
+  }
+
+  .ai-chip {
+    background: rgba(0, 255, 102, 0.05);
+    border: 1px solid rgba(0, 255, 102, 0.25);
+    color: #9ba6a3;
+    border-radius: 3px;
+    padding: 4px 8px;
+    font-family: inherit;
+    font-size: 10.5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .ai-chip:hover {
+    color: #05050a;
+    background: #00ff66;
+    border-color: #00ff66;
+  }
+
+  .ai-chat-input-row {
+    display: flex;
+    gap: 6px;
+    padding: 10px 12px;
+    border-top: 1px solid rgba(0, 255, 102, 0.2);
+    background: #05050a;
+  }
+
+  .ai-chat-input {
+    flex: 1;
+    background: #0a0d14;
+    border: 1px solid rgba(0, 255, 102, 0.25);
+    border-radius: 4px;
+    color: #f4f7f5;
+    padding: 7px 10px;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+  }
+
+  .ai-chat-input:focus {
+    border-color: #00ff66;
+  }
+
+  .ai-chat-send {
+    background: #00ff66;
+    color: #05050a;
+    border: none;
+    border-radius: 4px;
+    padding: 0 12px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  @media (pointer: fine) and (min-width: 769px) {
+    .ai-roam-bot, .ai-icon-btn, .ai-chip, .ai-field, .ai-chat-input, .ai-chat-send {
+      cursor: none;
+    }
+  }
+</style>
+
+<!-- Roaming Animated Cyber Bot -->
+<div class="ai-roam-bot" id="aiRoamBot" role="button" tabindex="0" aria-label="Open Hack2Bit AI Assistant">
+  <div class="ai-bot-speech show" id="aiBotSpeech">&gt; Ask Hack2Bit AI_</div>
+  <svg class="ai-bot-float" viewBox="0 0 120 135" width="74" height="84" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="60" cy="124" rx="26" ry="5" fill="#00ff66" fill-opacity="0.22"/>
+    <ellipse cx="60" cy="124" rx="15" ry="2.5" fill="#00ff66" fill-opacity="0.55"/>
+    <line x1="60" y1="12" x2="60" y2="26" stroke="#00ff66" stroke-width="3" stroke-linecap="round"/>
+    <circle class="ai-bot-antenna-tip" cx="60" cy="10" r="5" fill="#00ff66"/>
+    <rect x="20" y="42" width="8" height="20" rx="4" fill="#0a0d14" stroke="#00ff66" stroke-width="2"/>
+    <rect x="92" y="42" width="8" height="20" rx="4" fill="#0a0d14" stroke="#00ff66" stroke-width="2"/>
+    <rect x="27" y="25" width="66" height="48" rx="16" fill="#0a0d14" stroke="#00ff66" stroke-width="2.5"/>
+    <rect x="34" y="33" width="52" height="32" rx="10" fill="#05050a" stroke="rgba(0,255,102,0.45)" stroke-width="1.5"/>
+    <g class="ai-bot-eye">
+      <rect x="42" y="43" width="11" height="7" rx="3.5" fill="#00ff66"/>
+      <rect x="67" y="43" width="11" height="7" rx="3.5" fill="#00ff66"/>
+    </g>
+    <path d="M53 56C56 59 64 59 67 56" stroke="#00ff66" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="53" y="73" width="14" height="6" rx="2" fill="#00ff66" fill-opacity="0.4"/>
+    <path d="M36 82C36 79 39 78 42 78H78C81 78 84 79 84 82L79 106C78 111 72 114 60 114C48 114 42 111 41 106L36 82Z"
+          fill="#0a0d14" stroke="#00ff66" stroke-width="2.4"/>
+    <circle cx="60" cy="95" r="7" fill="#05050a" stroke="#00ff66" stroke-width="2"/>
+    <circle cx="60" cy="95" r="3" fill="#00ff66"/>
+    <path d="M31 84C24 87 22 96 26 102" stroke="#00ff66" stroke-width="3" stroke-linecap="round"/>
+    <path d="M89 84C96 87 98 96 94 102" stroke="#00ff66" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+</div>
+
+<!-- Terminal AI Chat Modal -->
+<div class="ai-chat-modal" id="aiChatModal" aria-label="Hack2Bit AI Assistant Chat">
+  <div class="ai-chat-head">
+    <span id="aiModeLabel">root@Hack2Bit:~/ai-bot# [AUTO]</span>
+    <div class="ai-head-actions">
+      <button type="button" class="ai-icon-btn" id="aiSettingsBtn" aria-label="AI Settings">⚙ API</button>
+      <button type="button" class="ai-icon-btn" id="aiChatClose" aria-label="Close chat">×</button>
+    </div>
+  </div>
+
+  <!-- Optional Gemini / Local LLM Settings -->
+  <div class="ai-settings-panel" id="aiSettingsPanel">
+    <label>
+      Provider Mode:
+      <select class="ai-field" id="aiProviderSelect">
+        <option value="auto">Auto (Gemini / Local LLM -> Built-in)</option>
+        <option value="gemini">Gemini API</option>
+        <option value="local">Local LLM (Ollama)</option>
+        <option value="builtin">Built-in Hack2Bit Knowledge Only</option>
+      </select>
+    </label>
+    <label id="geminiKeyRow">
+      Gemini API Key:
+      <input type="password" class="ai-field" id="geminiApiKeyInput" placeholder="AIza...">
+    </label>
+    <label id="localUrlRow">
+      Local LLM Endpoint (Ollama):
+      <input type="text" class="ai-field" id="localLlmUrlInput" value="http://localhost:11434/api/chat">
+    </label>
+    <label id="localModelRow">
+      Local Model Name:
+      <input type="text" class="ai-field" id="localLlmModelInput" value="llama3.2">
+    </label>
+    <button type="button" class="ai-icon-btn active" id="saveAiConfigBtn">Save AI Config</button>
+  </div>
+
+  <div class="ai-chat-body" id="aiChatBody">
+    <div class="ai-msg bot">
+      <span>[AI_BOT]:</span> স্বাগতম! আমি <strong>Hack2Bit</strong> AI Assistant। প্রোফাইল, স্কিল, বাগ বাউন্টি, CTF অথবা যেকোনো সাইবার সিকিউরিটি প্রশ্ন করতে পারেন।
+    </div>
+  </div>
+
+  <div class="ai-quick-chips">
+    <button type="button" class="ai-chip" data-q="Who is Masud Iqbal?">Who are you?</button>
+    <button type="button" class="ai-chip" data-q="What are your skills and tools?">Skills &amp; Arsenal</button>
+    <button type="button" class="ai-chip" data-q="Bug bounty platforms?">Bug Bounty</button>
+    <button type="button" class="ai-chip" data-q="How to contact?">Contact</button>
+  </div>
+
+  <form class="ai-chat-input-row" id="aiChatForm">
+    <input type="text" class="ai-chat-input" id="aiChatInput" placeholder="Ask anything..." autocomplete="off">
+    <button type="submit" class="ai-chat-send">RUN</button>
+  </form>
+</div>
+
+<script>
+  (() => {
+    const CONFIG_KEY = "hack2bit_ai_bot_cfg_v1";
+    const SYSTEM_CONTEXT =
+      "You are the AI assistant on MD Masud Iqbal's (Hack2Bit) cybersecurity portfolio. " +
+      "MD Masud Iqbal is a security researcher, penetration tester, and bug bounty hunter working with tools like Burp Suite, Nmap, Wireshark, Kali Linux, Bash, and Python, and active on platforms like Zerodaytest, HackerOne, Bugcrowd, and TryHackMe. " +
+      "Keep replies concise, helpful, and clear.";
+
+    const bot = document.getElementById("aiRoamBot");
+    const speech = document.getElementById("aiBotSpeech");
+    const modal = document.getElementById("aiChatModal");
+    const closeBtn = document.getElementById("aiChatClose");
+    const settingsBtn = document.getElementById("aiSettingsBtn");
+    const settingsPanel = document.getElementById("aiSettingsPanel");
+    const modeLabel = document.getElementById("aiModeLabel");
+    const providerSelect = document.getElementById("aiProviderSelect");
+    const geminiKeyInput = document.getElementById("geminiApiKeyInput");
+    const localUrlInput = document.getElementById("localLlmUrlInput");
+    const localModelInput = document.getElementById("localLlmModelInput");
+    const saveCfgBtn = document.getElementById("saveAiConfigBtn");
+    const chatBody = document.getElementById("aiChatBody");
+    const chatForm = document.getElementById("aiChatForm");
+    const chatInput = document.getElementById("aiChatInput");
+    const cursorEl = document.getElementById("cursor");
+
+    if (!bot || !modal) return;
+
+    let cfg = {
+      provider: "auto",
+      geminiKey: "",
+      localUrl: "http://localhost:11434/api/chat",
+      localModel: "llama3.2"
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(CONFIG_KEY));
+      if (saved && typeof saved === "object") cfg = { ...cfg, ...saved };
+    } catch (e) {}
+
+    function applyConfigToUi() {
+      providerSelect.value = cfg.provider;
+      geminiKeyInput.value = cfg.geminiKey;
+      localUrlInput.value = cfg.localUrl;
+      localModelInput.value = cfg.localModel;
+      modeLabel.textContent = `root@Hack2Bit:~/ai-bot# [${cfg.provider.toUpperCase()}]`;
+    }
+
+    applyConfigToUi();
+
+    settingsBtn.addEventListener("click", () => {
+      settingsPanel.classList.toggle("open");
+      settingsBtn.classList.toggle("active");
+    });
+
+    saveCfgBtn.addEventListener("click", () => {
+      cfg = {
+        provider: providerSelect.value,
+        geminiKey: geminiKeyInput.value.trim(),
+        localUrl: localUrlInput.value.trim() || "http://localhost:11434/api/chat",
+        localModel: localModelInput.value.trim() || "llama3.2"
+      };
+      localStorage.setItem(CONFIG_KEY, JSON.stringify(cfg));
+      applyConfigToUi();
+      settingsPanel.classList.remove("open");
+      settingsBtn.classList.remove("active");
+      appendMessage("bot", `AI config saved (${cfg.provider.toUpperCase()}).`);
+    });
+
+    // Roaming logic
+    const tips = [
+      "> Ask Hack2Bit AI_",
+      "> Gemini / Local LLM ready_",
+      "> Click to open terminal!",
+      "> Scanning perimeter..."
+    ];
+    let tipIdx = 0, isHovered = false, isChatOpen = false;
+
+    function roamBot() {
+      if (isHovered || isChatOpen || document.hidden) return;
+      const pad = 24;
+      const maxX = Math.max(pad, window.innerWidth - 96);
+      const maxY = Math.max(95, window.innerHeight - 110);
+      const zones = [
+        { x: maxX, y: maxY },
+        { x: maxX, y: Math.max(100, maxY * 0.55) },
+        { x: pad, y: maxY },
+        { x: Math.max(pad, maxX * 0.78), y: maxY - 20 }
+      ];
+      const pick = zones[Math.floor(Math.random() * zones.length)];
+      bot.style.left = `${pick.x}px`;
+      bot.style.top = `${pick.y}px`;
+
+      tipIdx = (tipIdx + 1) % tips.length;
+      speech.textContent = tips[tipIdx];
+      speech.classList.add("show");
+      setTimeout(() => { if (!isHovered) speech.classList.remove("show"); }, 2600);
+    }
+
+    setInterval(roamBot, 4800);
+    window.addEventListener("resize", () => {
+      bot.style.left = `${Math.max(20, window.innerWidth - 105)}px`;
+      bot.style.top = `${Math.max(95, window.innerHeight - 120)}px`;
+    });
+
+    bot.addEventListener("mouseenter", () => {
+      isHovered = true;
+      speech.textContent = "> Click to open terminal_";
+      speech.classList.add("show");
+      if (cursorEl) cursorEl.classList.add("hover");
+    });
+
+    bot.addEventListener("mouseleave", () => {
+      isHovered = false;
+      if (cursorEl) cursorEl.classList.remove("hover");
+    });
+
+    function openChat() {
+      isChatOpen = true;
+      modal.classList.add("open");
+      chatInput.focus();
+    }
+
+    function closeChat() {
+      isChatOpen = false;
+      modal.classList.remove("open");
+    }
+
+    bot.addEventListener("click", openChat);
+    bot.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openChat(); }
+    });
+    closeBtn.addEventListener("click", closeChat);
+
+    function getBuiltInReply(q) {
+      const text = q.toLowerCase();
+      if (text.includes("who") || text.includes("masud") || text.includes("about")) {
+        return "MD Masud Iqbal (Hack2Bit) একজন Security Researcher, Penetration Tester এবং Bug Bounty Hunter।";
+      }
+      if (text.includes("skill") || text.includes("tool") || text.includes("arsenal")) {
+        return "মূল টুলস ও স্কিল: Burp Suite, Nmap, Wireshark, Kali Linux, OWASP Top 10, Bash, Python এবং Web Security।";
+      }
+      if (text.includes("bounty") || text.includes("zeroday") || text.includes("hackerone")) {
+        return "তিনি Zerodaytest, HackerOne, Bugcrowd এবং TryHackMe প্ল্যাটফর্মে সিকিউরিটি রিসার্চ ও ল্যাব প্র্যাকটিস করেন।";
+      }
+      if (text.includes("contact") || text.includes("telegram") || text.includes("github")) {
+        return "GitHub: github.com/hack2bit | Telegram: @Iqbal7823 | অথবা পেজের Contact সেকশন দেখুন।";
+      }
+      return "Built-in mode: আপনি 'Skills', 'Bug Bounty', 'About', বা 'Contact' লিখে জিজ্ঞাসা করতে পারেন—অথবা [⚙ API] থেকে Gemini / Local LLM যুক্ত করতে পারেন।";
+    }
+
+    async function askGemini(prompt) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(cfg.geminiKey)}`;
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: SYSTEM_CONTEXT }] },
+          contents: [{ role: "user", parts: [{ text: prompt }] }]
+        })
+      });
+      if (!res.ok) throw new Error(`Gemini HTTP ${res.status}`);
+      const data = await res.json();
+      const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!reply) throw new Error("Empty Gemini response");
+      return reply.trim();
+    }
+
+    async function askLocalLlm(prompt) {
+      const res = await fetch(cfg.localUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: cfg.localModel,
+          stream: false,
+          messages: [
+            { role: "system", content: SYSTEM_CONTEXT },
+            { role: "user", content: prompt }
+          ]
+        })
+      });
+      if (!res.ok) throw new Error(`Local LLM HTTP ${res.status}`);
+      const data = await res.json();
+      const reply = data?.message?.content || data?.response;
+      if (!reply) throw new Error("Empty Local LLM response");
+      return String(reply).trim();
+    }
+
+    async function resolveReply(prompt) {
+      if (cfg.provider === "builtin") {
+        return getBuiltInReply(prompt);
+      }
+      if (cfg.provider === "gemini") {
+        if (!cfg.geminiKey) return "Gemini API Key সেট করা নেই। [⚙ API] বাটনে ক্লিক করে Key দিন।";
+        return await askGemini(prompt);
+      }
+      if (cfg.provider === "local") {
+        return await askLocalLlm(prompt);
+      }
+
+      // Auto mode: try Gemini if key exists, then Local LLM, else Built-in
+      if (cfg.geminiKey) {
+        try { return await askGemini(prompt); } catch (e) {}
+      }
+      try { return await askLocalLlm(prompt); } catch (e) {}
+      return getBuiltInReply(prompt);
+    }
+
+    function appendMessage(sender, text) {
+      const div = document.createElement("div");
+      div.className = `ai-msg ${sender}`;
+      if (sender === "bot") {
+        const span = document.createElement("span");
+        span.textContent = "[AI_BOT]: ";
+        div.appendChild(span);
+        div.appendChild(document.createTextNode(text));
+      } else {
+        div.textContent = `> ${text}`;
+      }
+      chatBody.appendChild(div);
+      chatBody.scrollTop = chatBody.scrollHeight;
+      return div;
+    }
+
+    async function handleQuery(query) {
+      const clean = query.trim();
+      if (!clean) return;
+      appendMessage("user", clean);
+      const thinkingEl = appendMessage("bot", "Processing query...");
+
+      try {
+        const answer = await resolveReply(clean);
+        thinkingEl.innerHTML = "";
+        const span = document.createElement("span");
+        span.textContent = "[AI_BOT]: ";
+        thinkingEl.appendChild(span);
+        thinkingEl.appendChild(document.createTextNode(answer));
+      } catch (err) {
+        thinkingEl.innerHTML = "";
+        const span = document.createElement("span");
+        span.textContent = "[AI_BOT]: ";
+        thinkingEl.appendChild(span);
+        thinkingEl.appendChild(document.createTextNode(`Error: ${err.message}. Fallback: ${getBuiltInReply(clean)}`));
+      }
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      handleQuery(chatInput.value);
+      chatInput.value = "";
+    });
+
+    document.querySelectorAll(".ai-chip").forEach(chip => {
+      chip.addEventListener("click", () => handleQuery(chip.dataset.q));
+    });
+  })();
+</script>
+
 </body>
 
 </html>
