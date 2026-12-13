@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05050a">
+  <meta name="description"
+    content="MD Masud Iqbal (Hack2Bit) — Public Curriculum Vitae & Security Researcher Profile.">
+  <title>Hack2Bit | Curriculum Vitae — MD Masud Iqbal</title>
+
+  <link rel="icon" type="image/png" href="assets/images/Untitled-1 6y.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #05050a;
+      --surface: #0a0d14;
+      --green: #00ff66;
+      --text: #f4f7f5;
+      --muted: #9ba6a3;
+      --border: rgba(0, 255, 102, 0.18);
+      --glow: rgba(0, 255, 102, 0.12);
+      --danger: #ff4d6d;
+      --container: 1120px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Fira Code", monospace;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 4px;
+    }
+
+    ::selection {
+      background: var(--green);
+      color: var(--bg);
+    }
+
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+      opacity: 0.48;
+    }
+
+    .background-shade {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 25%, transparent 0%, rgba(5, 5, 10, .42) 75%),
+        linear-gradient(rgba(5, 5, 10, .15), rgba(5, 5, 10, .72));
+    }
+
+    .container {
+      width: min(var(--container), 82%);
+      margin-inline: auto;
+    }
+
+    /* Custom cursor: desktop only */
+    .cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 30px;
+      height: 30px;
+      border: 1.5px solid var(--green);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      background: rgba(0, 255, 102, .04);
+      box-shadow: 0 0 12px var(--glow);
+      transition: width .2s ease, height .2s ease, border-color .2s ease, background .2s ease;
+      background-image: url("assets/images/cursor.png");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .cursor.hover {
+      width: 43px;
+      height: 43px;
+      border-color: var(--green);
+      background-color: rgba(0, 255, 102, .12);
+      box-shadow: 0 0 20px rgba(0, 255, 102, .28);
+    }
+
+    .cursor::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border: 1px dashed rgba(0, 255, 102, .3);
+      border-radius: 50%;
+      animation: cursor-spin 8s linear infinite;
+    }
+
+    @keyframes cursor-spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(5, 5, 10, .88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      min-height: 78px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .logo-container {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      min-width: 0;
+    }
+
+    .site-logo-img {
+      width: 42px;
+      height: 42px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 1px solid var(--green);
+      box-shadow: 0 0 14px var(--glow);
+    }
+
+    .logo-text {
+      color: var(--green);
+      font-size: .94rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .logo-text span {
+      color: var(--text);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      display: inline-block;
+      padding: 10px 0;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .82rem;
+      transition: color .2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--green);
+    }
+
+    .nav-links a::before {
+      content: "[ ";
+      color: var(--green);
+      opacity: .6;
+    }
+
+    .nav-links a::after {
+      content: " ]";
+      color: var(--green);
+      opacity: .6;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      color: var(--green);
+      font: inherit;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border: 1px solid var(--green);
+      border-radius: 4px;
+      background: transparent;
+      color: var(--green);
+      text-decoration: none;
+      font-family: inherit;
+      font-size: .82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .22s ease, color .22s ease, box-shadow .22s ease, transform .22s ease;
+    }
+
+    .btn:hover {
+      color: var(--bg);
+      background: var(--green);
+      box-shadow: 0 0 24px rgba(0, 255, 102, .17);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--green);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: .76rem;
+    }
+
+    /* Hero / Top Action Bar */
+    .hero {
+      padding: 60px 0 36px;
+    }
+
+    .terminal-box {
+      padding: 28px;
+      background: rgba(10, 13, 20, .92);
+      border: 1px solid rgba(0, 255, 102, .3);
+      border-radius: 8px;
+      box-shadow: 0 20px 70px rgba(0, 0, 0, .24), 0 0 40px var(--glow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .terminal-box::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 2px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent, var(--green), transparent);
+      opacity: .8;
+    }
+
+    .terminal-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--green);
+      opacity: .8;
+    }
+
+    .dot:nth-child(1) { background: var(--muted); }
+    .dot:nth-child(2) { background: var(--text); }
+
+    .terminal-title {
+      margin-left: auto;
+      color: var(--muted);
+      font-size: .72rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      color: var(--green);
+      font-size: .8rem;
+      letter-spacing: .04em;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      50% { opacity: .45; }
+    }
+
+    .hero-top-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .hero h1 {
+      color: var(--text);
+      font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+      line-height: 1.25;
+      letter-spacing: -.04em;
+    }
+
+    .hero h1 span {
+      color: var(--green);
+      display: block;
+      font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    /* Upload Dropzone Panel */
+    .upload-panel {
+      margin-top: 24px;
+      padding: 18px 20px;
+      border: 1px dashed rgba(0, 255, 102, 0.4);
+      border-radius: 6px;
+      background: rgba(5, 5, 10, 0.72);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color .2s ease, background .2s ease;
+    }
+
+    .upload-panel.dragover {
+      border-color: var(--green);
+      background: rgba(0, 255, 102, 0.08);
+    }
+
+    .upload-info {
+      font-size: .8rem;
+      color: var(--muted);
+    }
+
+    .upload-info strong {
+      color: var(--green);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    #fileStatus {
+      font-size: .76rem;
+      color: var(--green);
+      margin-top: 6px;
+    }
+
+    /* Embedded PDF Viewer */
+    .pdf-viewer-wrap {
+      display: none;
+      margin-top: 24px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #0d1117;
+    }
+
+    .pdf-viewer-wrap.active {
+      display: block;
+    }
+
+    .pdf-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      background: rgba(10, 13, 20, 0.95);
+      border-bottom: 1px solid var(--border);
+      font-size: .78rem;
+      color: var(--green);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pdf-frame {
+      width: 100%;
+      height: 760px;
+      border: none;
+      display: block;
+      background: #111;
+    }
+
+    /* Structured CV Sheet */
+    .section {
+      padding: 36px 0 70px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .section h2 {
+      color: var(--text);
+      font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+      border-left: 3px solid var(--green);
+      padding-left: 14px;
+    }
+
+    .section-index {
+      color: var(--green);
+      opacity: .75;
+      font-size: .78rem;
+    }
+
+    .cv-sheet {
+      background: rgba(10, 13, 20, .92);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 36px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .25);
+    }
+
+    .cv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .cv-name {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .cv-role {
+      color: var(--green);
+      font-size: .92rem;
+      margin-top: 4px;
+    }
+
+    .cv-contact-list {
+      list-style: none;
+      font-size: .8rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .cv-contact-list li {
+      margin-bottom: 4px;
+    }
+
+    .cv-contact-list span {
+      color: var(--green);
+    }
+
+    .cv-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 32px;
+    }
+
+    .cv-block {
+      margin-bottom: 28px;
+    }
+
+    .cv-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .cv-block-title {
+      color: var(--green);
+      font-size: .92rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      border-bottom: 1px dashed rgba(0, 255, 102, 0.25);
+    }
+
+    .cv-item {
+      margin-bottom: 18px;
+    }
+
+    .cv-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .cv-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .cv-item-title {
+      color: var(--text);
+      font-size: .92rem;
+      font-weight: 600;
+    }
+
+    .cv-item-date {
+      color: var(--green);
+      font-size: .75rem;
+    }
+
+    .cv-item-sub {
+      color: var(--muted);
+      font-size: .8rem;
+      margin-bottom: 6px;
+    }
+
+    .cv-item p,
+    .cv-list li {
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.8;
+    }
+
+    .cv-list {
+      padding-left: 18px;
+    }
+
+    .cv-list li {
+      margin-bottom: 6px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tool-tag {
+      padding: 5px 10px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      color: var(--text);
+      background: rgba(0, 255, 102, .04);
+      font-size: .75rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 40px;
+      padding: 32px 0 22px;
+      background: var(--bg);
+      border-top: 1px solid rgba(0, 255, 100, 0.18);
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      color: var(--text);
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .footer-prompt,
+    .footer-cursor,
+    .footer-terminal {
+      color: var(--green);
+    }
+
+    .footer-cursor {
+      animation: footerBlink 1s steps(2, start) infinite;
+    }
+
+    @keyframes footerBlink {
+      to { visibility: hidden; }
+    }
+
+    .footer-description {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-divider {
+      height: 1px;
+      margin: 22px 0 18px;
+      background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.25), transparent);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .cv-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cv-contact-list {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        width: 90%;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 78px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 20px 5% 28px;
+        background: rgba(5, 5, 10, .98);
+        border-bottom: 1px solid var(--border);
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-8px);
+        transition: opacity .2s ease, transform .2s ease, visibility .2s;
+      }
+
+      .nav-links.open {
+        visibility: visible;
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .cv-sheet {
+        padding: 22px;
+      }
+
+      .pdf-frame {
+        height: 520px;
+      }
+
+      .cursor {
+        display: none;
+      }
+
+      body, body * {
+        cursor: auto;
+      }
+    }
+
+    @media (pointer: fine) and (min-width: 769px) {
+      body, a, button, input {
+        cursor: none;
+      }
+    }
+
+    /* Clean Print / Save-as-PDF Styling */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111111 !important;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      #bgCanvas,
+      .background-shade,
+      .cursor,
+      .site-header,
+      .hero,
+      .section-heading,
+      .pdf-viewer-wrap,
+      .site-footer,
+      .no-print {
+        display: none !important;
+      }
+
+      .container {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+      }
+
+      .section {
+        padding: 0 !important;
+      }
+
+      .cv-sheet {
+        background: #ffffff !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .cv-name,
+      .cv-item-title {
+        color: #000000 !important;
+      }
+
+      .cv-role,
+      .cv-block-title,
+      .cv-item-date,
+      .cv-contact-list span {
+        color: #0b6b3a !important;
+      }
+
+      .cv-item p,
+      .cv-item-sub,
+      .cv-list li,
+      .cv-contact-list {
+        color: #333333 !important;
+      }
+
+      .tool-tag {
+        border: 1px solid #cccccc !important;
+        background: #f5f5f5 !important;
+        color: #111111 !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="background-shade" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo-container" aria-label="Hack2Bit home">
+        <img src="assets/images/siteLogo.png" alt="" class="site-logo-img" width="42" height="42">
+        <span class="logo-text">root@MasudIqbal:<span>~/cv#</span></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false"
+        aria-controls="navLinks">☰</button>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="site.html">Portfolio</a></li>
+          <li><a href="Blog.html">Daily Blog</a></li>
+          <li><a href="#cv-document" class="active">CV Preview</a></li>
+          <li><a href="#upload-zone">Upload PDF</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- TOP CONTROL & UPLOAD TERMINAL -->
+    <section class="hero">
+      <div class="container">
+        <div class="terminal-box">
+          <div class="terminal-header">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="terminal-title">root@Hack2Bit: ~/documents/cv</span>
+          </div>
+
+          <div class="hero-top-grid">
+            <div>
+              <div class="eyebrow">
+                <span class="status-dot"></span>
+                PUBLIC CURRICULUM VITAE // VERIFIED DOSSIER
+              </div>
+              <h1>
+                MD MASUD IQBAL
+                <span>Security Researcher &bull; Penetration Tester &bull; Bug Bounty Hunter</span>
+              </h1>
+            </div>
+
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" id="downloadBtn">
+                <span>&darr;</span> Download CV (PDF)
+              </button>
+              <button type="button" class="btn" id="printCvBtn">
+                Print / Save Clean PDF
+              </button>
+            </div>
+          </div>
+
+          <!-- PDF Upload / Dropzone for Owner -->
+          <div class="upload-panel no-print" id="upload-zone">
+            <div class="upload-info">
+              <strong>&gt; Upload Custom PDF Resume (Optional)</strong>
+              <span>Drop a PDF file here or select from your device to preview &amp; enable instant PDF download.</span>
+              <div id="fileStatus">Default mode: Structured Web CV + Static File Fallback (assets/cv/MD_Masud_Iqbal_CV.pdf)</div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <input type="file" id="cvFileInput" accept="application/pdf" hidden>
+              <button type="button" class="btn btn-sm" id="selectPdfBtn">Upload PDF CV</button>
+              <button type="button" class="btn btn-sm" id="clearPdfBtn" style="display:none;">Remove Uploaded PDF</button>
+            </div>
+          </div>
+
+          <!-- Embedded PDF Preview when a PDF is uploaded -->
+          <div class="pdf-viewer-wrap" id="pdfViewerWrap">
+            <div class="pdf-bar">
+              <span id="pdfFileName">uploaded_cv.pdf</span>
+              <button type="button" class="btn btn-sm btn-primary" id="directPdfDownloadBtn">&darr; Download This PDF</button>
+            </div>
+            <iframe class="pdf-frame" id="pdfFrame" title="Uploaded CV PDF Preview"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STRUCTURED PUBLIC CV DOCUMENT -->
+    <section class="section" id="cv-document">
+      <div class="container">
+        <div class="section-heading">
+          <h2>// Curriculum Vitae</h2>
+          <span class="section-index">01 / DOSSIER</span>
+        </div>
+
+        <article class="cv-sheet" id="printableCv">
+          <div class="cv-header">
+            <div>
+              <div class="cv-name">MD MASUD IQBAL</div>
+              <div class="cv-role">Cybersecurity Penetration Tester &bull; Ethical Hacker &bull; Bug Bounty Hunter</div>
+            </div>
+
+            <ul class="cv-contact-list">
+              <li><span>Handle:</span> Hack2Bit</li>
+              <li><span>GitHub:</span> github.com/hack2bit</li>
+              <li><span>Portfolio:</span> hack2bit.github.io/portfolioWeb</li>
+              <li><span>Location:</span> Bangladesh</li>
+            </ul>
+          </div>
+
+          <div class="cv-grid">
+            <!-- Left Column -->
+            <div>
+              <div class="cv-block">
+                <div class="cv-block-title">&gt; Professional Summary</div>
+                <p style="color: var(--muted); font-size: .84rem; line-height: 1.85;">
+                  Security Researcher and Penetration Tester focused on web application security, vulnerability
+                  discovery, and responsible disclosure. Experienced in analyzing OWASP Top 10 flaws, conducting
+                  authorized security assessments on bug bounty platforms, and documenting clear, actionable remediation
+                  reports.
+                </p>
+              </div>
+
+              <div class="cv-block">
+                <div class="cv-block-title">&gt; Security Research &amp; Experience</div>
+
+                <div class="cv-item">
+                  <div class="cv-item-head">
+                    <span class="cv-item-title">Independent Security Researcher &amp; Bug Hunter</span>
+                    <span class="cv-item-date">2025 — Present</span>
+                  </div>
+                  <div class="cv-item-sub">HackerOne &bull; Bugcrowd &bull; Zerodaytest</div>
+                  <ul class="cv-list">
+                    <li>Conduct authorized web application penetration testing and vulnerability assessments within defined program scopes.</li>
+                    <li>Identify and report authentication, access control, and injection weaknesses with reproducible PoCs.</li>
+                    <li>Collaborate with platform triage teams to verify patches and strengthen application defenses.</li>
+                  </ul>
+                </div>
+
+                <div class="cv-item">
+                  <div class="cv-item-head">
+                    <span class="cv-item-title">Founder &amp; Security Educator — Hack2Bit</span>
+                    <span class="cv-item-date">2025 — Present</span>
+                  </div>
+                  <div class="cv-item-sub">Community &amp; Lab Projects</div>
+                  <ul class="cv-list">
+                    <li>Publish hands-on cybersecurity notes, Linux automation workflows, and web security write-ups.</li>
+                    <li>Design interactive browser-based CTF rooms and educational challenges for practical skill building.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="cv-block">
+                <div class="cv-block-title">&gt; Certifications &amp; Training</div>
+                <ul class="cv-list">
+                  <li><strong>Certified Cybersecurity Foundations (CORE)</strong> — Hackviser</li>
+                  <li><strong>Ethical Hacker &amp; CCNA Networking Fundamentals</strong> — Cisco Networking Academy</li>
+                  <li><strong>Web Security Labs &amp; CTF Training</strong> — PortSwigger Web Security Academy, TryHackMe, Hack The Box</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Right Column -->
+            <div>
+              <div class="cv-block">
+                <div class="cv-block-title">&gt; Core Domains</div>
+                <ul class="cv-list">
+                  <li>Web Application Penetration Testing</li>
+                  <li>OWASP Top 10 &amp; API Security</li>
+                  <li>Network Scanning &amp; Traffic Analysis</li>
+                  <li>Reconnaissance &amp; OSINT</li>
+                  <li>Linux Automation &amp; Bash Scripting</li>
+                  <li>Responsible Vulnerability Reporting</li>
+                </ul>
+              </div>
+
+              <div class="cv-block">
+                <div class="cv-block-title">&gt; Arsenal &amp; Tools</div>
+                <div class="skill-tags">
+                  <span class="tool-tag">Burp Suite</span>
+                  <span class="tool-tag">Nmap</span>
+                  <span class="tool-tag">Wireshark</span>
+                  <span class="tool-tag">Metasploit</span>
+                  <span class="tool-tag">Hydra</span>
+                  <span class="tool-tag">DirBuster</span>
+                  <span class="tool-tag">Hashcat</span>
+                  <span class="tool-tag">Kali Linux</span>
+                  <span class="tool-tag">Bash</span>
+                  <span class="tool-tag">Python</span>
+                  <span class="tool-tag">HTML / CSS / JS</span>
+                  <span class="tool-tag">Git</span>
+                </div>
+              </div>
+
+              <div class="cv-block">
+                <div class="cv-block-title">&gt; Languages</div>
+                <ul class="cv-list">
+                  <li><strong>Bengali:</strong> Native</li>
+                  <li><strong>English:</strong> Professional Working Proficiency</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="index.html" class="footer-brand">
+          <span class="footer-prompt">root@</span>Hack<span style="color: red;">2</span>Bit<span
+            class="footer-cursor">_</span>
+        </a>
+
+        <p class="footer-description">
+          Ethical Hacking &middot; Cybersecurity &middot; Continuous Learning
+        </p>
+
+        <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" class="btn btn-sm">
+          &uarr; Back to Top
+        </a>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <div class="footer-bottom">
+        <p>
+          <span class="footer-terminal">root@MasudIqbal:~#</span>
+          &copy; <span id="year"></span> MD Masud Iqbal. All rights reserved.
+        </p>
+        <p>Think. Test. Secure.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      // Static fallback path if you host a PDF file in your repo (e.g., assets/cv/MD_Masud_Iqbal_CV.pdf)
+      const STATIC_CV_URL = "assets/cv/MD_Masud_Iqbal_CV.pdf";
+      const STORAGE_KEY = "hack2bit_uploaded_cv_pdf_v1";
+
+      const fileInput = document.getElementById("cvFileInput");
+      const selectPdfBtn = document.getElementById("selectPdfBtn");
+      const clearPdfBtn = document.getElementById("clearPdfBtn");
+      const downloadBtn = document.getElementById("downloadBtn");
+      const printCvBtn = document.getElementById("printCvBtn");
+      const directPdfDownloadBtn = document.getElementById("directPdfDownloadBtn");
+      const uploadZone = document.getElementById("upload-zone");
+      const fileStatus = document.getElementById("fileStatus");
+      const pdfViewerWrap = document.getElementById("pdfViewerWrap");
+      const pdfFrame = document.getElementById("pdfFrame");
+      const pdfFileName = document.getElementById("pdfFileName");
+
+      let uploadedPdfDataUrl = null;
+      let uploadedPdfName = "MD_Masud_Iqbal_CV.pdf";
+
+      function loadSavedPdf() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.dataUrl) {
+              uploadedPdfDataUrl = parsed.dataUrl;
+              uploadedPdfName = parsed.name || "MD_Masud_Iqbal_CV.pdf";
+              showUploadedPdf();
+            }
+          }
+        } catch (e) {}
+      }
+
+      function showUploadedPdf() {
+        if (!uploadedPdfDataUrl) return;
+        pdfFrame.src = uploadedPdfDataUrl;
+        pdfFileName.textContent = uploadedPdfName;
+        pdfViewerWrap.classList.add("active");
+        clearPdfBtn.style.display = "inline-flex";
+        fileStatus.textContent = `[+] Active PDF Loaded: ${uploadedPdfName}`;
+      }
+
+      function clearUploadedPdf() {
+        uploadedPdfDataUrl = null;
+        uploadedPdfName = "MD_Masud_Iqbal_CV.pdf";
+        localStorage.removeItem(STORAGE_KEY);
+        pdfFrame.src = "";
+        pdfViewerWrap.classList.remove("active");
+        clearPdfBtn.style.display = "none";
+        fileStatus.textContent =
+          "Default mode: Structured Web CV + Static File Fallback (assets/cv/MD_Masud_Iqbal_CV.pdf)";
+      }
+
+      function handlePdfFile(file) {
+        if (!file) return;
+        if (file.type !== "application/pdf") {
+          fileStatus.textContent = "[!] Please upload a valid PDF file (.pdf).";
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          uploadedPdfDataUrl = reader.result;
+          uploadedPdfName = file.name;
+          showUploadedPdf();
+
+          // Persist in localStorage if within browser storage limits (~4MB)
+          try {
+            localStorage.setItem(
+              STORAGE_KEY,
+              JSON.stringify({ name: uploadedPdfName, dataUrl: uploadedPdfDataUrl })
+            );
+          } catch (err) {
+            fileStatus.textContent =
+              `[+] Loaded ${uploadedPdfName} for this session (file too large for localStorage persistence; place in assets/cv/ for permanent hosting).`;
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function triggerDownload() {
+        if (uploadedPdfDataUrl) {
+          const a = document.createElement("a");
+          a.href = uploadedPdfDataUrl;
+          a.download = uploadedPdfName;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          return;
+        }
+
+        // Check if static PDF exists on server; otherwise open clean Print-to-PDF
+        fetch(STATIC_CV_URL, { method: "HEAD" })
+          .then(res => {
+            if (res.ok) {
+              const a = document.createElement("a");
+              a.href = STATIC_CV_URL;
+              a.download = "MD_Masud_Iqbal_CV.pdf";
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+            } else {
+              window.print();
+            }
+          })
+          .catch(() => window.print());
+      }
+
+      selectPdfBtn.addEventListener("click", () => fileInput.click());
+      fileInput.addEventListener("change", (e) => handlePdfFile(e.target.files[0]));
+      clearPdfBtn.addEventListener("click", clearUploadedPdf);
+      downloadBtn.addEventListener("click", triggerDownload);
+      directPdfDownloadBtn.addEventListener("click", triggerDownload);
+      printCvBtn.addEventListener("click", () => window.print());
+
+      // Drag & Drop support
+      ["dragenter", "dragover"].forEach(evt => {
+        uploadZone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          uploadZone.classList.add("dragover");
+        });
+      });
+
+      ["dragleave", "drop"].forEach(evt => {
+        uploadZone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          uploadZone.classList.remove("dragover");
+        });
+      });
+
+      uploadZone.addEventListener("drop", (e) => {
+        const file = e.dataTransfer?.files?.[0];
+        handlePdfFile(file);
+      });
+
+      loadSavedPdf();
+
+      /* ===== Cursor, Responsive Nav & Matrix Rain ===== */
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const cursor = document.getElementById("cursor");
+      const finePointer = window.matchMedia("(pointer: fine) and (min-width: 769px)").matches;
+
+      if (finePointer && cursor && !reduceMotion) {
+        let mouseX = -100, mouseY = -100, cursorX = -100, cursorY = -100, frame = 0;
+
+        window.addEventListener("mousemove", (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+        }, { passive: true });
+
+        document.addEventListener("mouseover", (e) => {
+          if (e.target.closest("a, button, input")) cursor.classList.add("hover");
+        });
+
+        document.addEventListener("mouseout", (e) => {
+          if (e.target.closest("a, button, input")) cursor.classList.remove("hover");
+        });
+
+        function moveCursor() {
+          cursorX += (mouseX - cursorX) * 0.24;
+          cursorY += (mouseY - cursorY) * 0.24;
+          cursor.style.left = cursorX + "px";
+          cursor.style.top = cursorY + "px";
+          frame = requestAnimationFrame(moveCursor);
+        }
+        moveCursor();
+      } else if (cursor) {
+        cursor.style.display = "none";
+      }
+
+      const menuToggle = document.getElementById("menuToggle");
+      const navLinks = document.getElementById("navLinks");
+
+      function closeMenu() {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+        document.body.classList.remove("menu-open");
+      }
+
+      menuToggle.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.textContent = isOpen ? "×" : "☰";
+        document.body.classList.toggle("menu-open", isOpen);
+      });
+
+      navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+      window.addEventListener("resize", () => { if (window.innerWidth > 768) closeMenu(); });
+
+      const canvas = document.getElementById("bgCanvas");
+      const ctx = canvas.getContext("2d", { alpha: true });
+      const characters = "01ABCDEF0123456789";
+      const fontSize = 15;
+      let columns = [], width = 0, height = 0, animationId = 0, lastFrame = 0;
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.ceil(width / fontSize);
+        columns = Array.from({ length: count }, () => ({
+          y: Math.random() * (height / fontSize),
+          speed: 0.55 + Math.random() * 0.7
+        }));
+        ctx.clearRect(0, 0, width, height);
+      }
+
+      function drawMatrix(timestamp) {
+        if (document.hidden) { animationId = 0; return; }
+        animationId = requestAnimationFrame(drawMatrix);
+        if (timestamp - lastFrame < 45) return;
+        lastFrame = timestamp;
+
+        ctx.fillStyle = "rgba(5, 5, 10, 0.12)";
+        ctx.fillRect(0, 0, width, height);
+        ctx.font = fontSize + "px monospace";
+        ctx.fillStyle = "rgba(0, 255, 102, 0.64)";
+
+        for (let i = 0; i < columns.length; i++) {
+          const drop = columns[i];
+          const char = characters[Math.floor(Math.random() * characters.length)];
+          ctx.fillText(char, i * fontSize, drop.y * fontSize);
+          drop.y += drop.speed;
+          if (drop.y * fontSize > height && Math.random() > 0.975) {
+            drop.y = 0;
+            drop.speed = 0.55 + Math.random() * 0.7;
+          }
+        }
+      }
+
+      resizeCanvas();
+      if (!reduceMotion) animationId = requestAnimationFrame(drawMatrix);
+      window.addEventListener("resize", resizeCanvas, { passive: true });
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+
+</html>
